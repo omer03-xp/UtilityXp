@@ -3,64 +3,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UtilityXp | Mobile Accessories in 40 Mins</title>
+    <title>UtilityXp | Premium Mobile Essentials</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        body { font-family: 'Inter', sans-serif; }
-        .bg-utility-blue { background-color: #003366; }
-        .text-utility-red { color: #E63946; }
-        .border-utility-red { border-color: #E63946; }
-        .bg-utility-red { background-color: #E63946; }
-        .category-card:hover { transform: translateY(-5px); transition: all 0.3s; }
+        body { font-family: 'Inter', sans-serif; background-color: #ffffff; color: #1a202c; }
+        .navy-bg { background-color: #0A192F; }
+        .navy-text { color: #0A192F; }
+        .uxp-red { background-color: #E63946; }
+        .uxp-red-text { color: #E63946; }
+        .glass { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); }
+        .product-card:hover .add-to-cart { opacity: 1; transform: translateY(0); }
+        .hero-gradient { background: linear-gradient(135deg, #0A192F 0%, #112240 100%); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #0A192F; border-radius: 10px; }
     </style>
 </head>
-<body class="bg-gray-50">
+<body class="antialiased">
 
-    <!-- Top Navigation -->
-    <nav class="bg-utility-blue text-white sticky top-0 z-50 shadow-lg">
-        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+    <!-- Header -->
+    <header class="fixed w-full top-0 z-50 glass border-b border-gray-100">
+        <div class="container mx-auto px-6 h-20 flex items-center justify-between">
             <!-- Logo -->
             <div class="flex items-center space-x-2">
-                <div class="bg-utility-red p-2 rounded-lg">
-                    <span class="font-bold text-xl tracking-tighter">UXp</span>
+                <span class="navy-bg text-white font-black text-xl px-3 py-1 rounded">UXP</span>
+                <span class="navy-text font-bold text-2xl tracking-tight hidden md:block">UtilityXp</span>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="hidden lg:flex space-x-8 text-sm font-medium uppercase tracking-widest text-gray-600">
+                <a href="#" class="hover:text-red-600 transition">Power</a>
+                <a href="#" class="hover:text-red-600 transition">Audio</a>
+                <a href="#" class="hover:text-red-600 transition">Protection</a>
+                <a href="#" class="hover:text-red-600 transition">Tracking</a>
+            </nav>
+
+            <!-- Actions -->
+            <div class="flex items-center space-x-6">
+                <div class="hidden md:flex items-center text-gray-400 border-r pr-6 mr-2">
+                    <i class="fa-solid fa-location-dot uxp-red-text mr-2"></i>
+                    <span class="text-xs font-semibold navy-text uppercase">Check Delivery</span>
                 </div>
-                <h1 class="text-2xl font-bold hidden md:block">UtilityXp</h1>
-            </div>
-
-            <!-- Location Selector -->
-            <div class="hidden md:flex items-center bg-blue-900 px-3 py-1.5 rounded-full text-sm cursor-pointer hover:bg-blue-800 transition">
-                <i class="fas fa-map-marker-alt text-utility-red mr-2"></i>
-                <span>Select Location...</span>
-            </div>
-
-            <!-- Search Bar -->
-            <div class="flex-1 max-w-md mx-4 hidden sm:block">
-                <div class="relative">
-                    <input type="text" placeholder="Search chargers, earbuds..." class="w-full py-2 px-4 pr-10 rounded-full text-gray-800 focus:outline-none ring-2 ring-transparent focus:ring-utility-red transition">
-                    <i class="fas fa-search absolute right-3 top-3 text-gray-400"></i>
-                </div>
-            </div>
-
-            <!-- Action Icons -->
-            <div class="flex items-center space-x-5">
-                <a href="#" class="hover:text-utility-red transition"><i class="far fa-heart text-xl"></i></a>
-                <a href="#" class="relative hover:text-utility-red transition">
-                    <i class="fas fa-shopping-cart text-xl"></i>
-                    <span class="absolute -top-2 -right-2 bg-utility-red text-white text-xs rounded-full h-5 w-5 flex items-center justify-center border-2 border-utility-blue">2</span>
-                </a>
-                <a href="#" class="bg-white text-utility-blue px-4 py-1.5 rounded-full font-semibold text-sm hover:bg-gray-100">Login</a>
+                <button class="text-gray-700 hover:uxp-red-text transition"><i class="fa-regular fa-heart text-xl"></i></button>
+                <button class="relative text-gray-700 hover:uxp-red-text transition">
+                    <i class="fa-solid fa-cart-shopping text-xl"></i>
+                    <span class="absolute -top-2 -right-2 uxp-red text-white text-[10px] font-bold h-4 w-4 rounded-full flex items-center justify-center">0</span>
+                </button>
+                <button class="md:hidden text-gray-700"><i class="fa-solid fa-bars-staggered text-xl"></i></button>
             </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- Mobile Search (Visible only on mobile) -->
-    <div class="md:hidden p-4 bg-utility-blue border-t border-blue-800">
-        <input type="text" placeholder="Search accessories..." class="w-full py-2 px-4 rounded-lg text-gray-800">
+    <!-- Hero Section -->
+    <section class="mt-20 pt-16 pb-24 hero-gradient text-white overflow-hidden">
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div class="inline-flex items-center space-x-2 bg-white/10 px-4 py-2 rounded-full border border-white/20">
+                    <span class="w-2 h-2 uxp-red rounded-full animate-pulse"></span>
+                    <span class="text-xs font-bold tracking-widest uppercase">Express Fleet Active</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold leading-tight">
+                    Premium Gear.<br><span class="text-gray-400">Delivered in</span> <span class="italic uxp-red-text">40 Mins.</span>
+                </h1>
+                <p class="text-lg text-gray-300 max-w-md font-light leading-relaxed">
+                    UtilityXp brings high-performance mobile accessories to your doorstep before your phone hits 1%.
+                </p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <button class="uxp-red px-10 py-4 rounded-full font-bold uppercase tracking-widest hover:bg-red-700 transition shadow-xl shadow-red-900/20">
+                        Shop Collection
+                    </button>
+                    <button class="border border-white/30 hover:bg-white/10 px-10 py-4 rounded-full font-bold uppercase tracking-widest transition">
+                        Track Order
+                    </button>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="absolute inset-0 bg-red-500/20 blur-[120px] rounded-full"></div>
+                <img src="https://images.unsplash.com/photo-1606225457115-9b0de873c5db?auto=format&fit=crop&q=80&w=800" alt="Product" class="relative z-10 rounded-2xl shadow-2xl transform hover:scale-105 transition duration-700">
+            </div>
+        </div>
+    </section>
+
+    <!-- Delivery Rules Bar -->
+    <div class="bg-white border-b">
+        <div class="container mx-auto px-6 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="flex items-center space-x-4 p-6 rounded-2xl bg-gray-50 border border-gray-100">
+                    <div class="h-12 w-12 navy-bg text-white rounded-full flex items-center justify-center text-xl shadow-lg">
+                        <i class="fa-solid fa-bolt-lightning uxp-red-text"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold navy-text">Ultra Fast Delivery</h4>
+                        <p class="text-sm text-gray-500 italic">0-10km: Guaranteed within 40 minutes</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4 p-6 rounded-2xl bg-gray-50 border border-gray-100">
+                    <div class="h-12 w-12 navy-bg text-white rounded-full flex items-center justify-center text-xl shadow-lg">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold navy-text">Standard Express</h4>
+                        <p class="text-sm text-gray-500 italic">10-40km: Delivered within 2 hours</p>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
-    <!-- Hero Section & Delivery Info -->
+    <!-- Categories Header -->
+    <section class="py-20 container mx-auto px-6">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+            <div>
+                <h2 class="text-4xl font-extrabold navy-text">The Essentials.</h2>
+                <p class="text-gray-500 mt-2">Engineered for the modern professional.</p>
+            </div>
+            <div class="mt-4 md:mt-0 flex space-x-2">
+                <button class="h-10 w-10 rounded-full border border-gray-200 flex items-center justify-center hover:navy-bg hover:text-white transition"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="h-10 w-10 rounded-full border border-gray-200 flex items-center justify-center hover:navy-bg hover:text-white transition"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+
+        <!-- Premium Product Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 l    <!-- Hero Section & Delivery Info -->
     <header class="bg-white py-8 border-b">
         <div class="container mx-auto px-4 text-center">
             <h2 class="text-3xl md:text-5xl font-extrabold text-utility-blue mb-2">Mobile Accessories Delivered in <span class="text-utility-red italic">40 Minutes.</span></h2>
